@@ -5,15 +5,39 @@
       "effect": "command",
       "reversible": false,
       "inp": {
-        "topic": "str", "message": "?str", "qos": "?int", "retain": "?bool",
-        "broker": "?str", "port": "?int", "username": "?str", "password": "?str", "secret_allow": "?str"
+        "topic": "str",
+        "message": "?str",
+        "qos": "?int",
+        "retain": "?bool",
+        "broker": "?str",
+        "port": "?int",
+        "username": "?str",
+        "password": "?str",
+        "secret_allow": "?str"
       },
-      "out": { "action": "const:publish", "published": "const:true", "topic": "str", "broker": "str" },
-      "errors": ["precondition-unmet", "unauthenticated", "degraded-backend"],
+      "out": {
+        "action": "const:publish",
+        "published": "const:true",
+        "topic": "str",
+        "broker": "str"
+      },
+      "errors": [
+        "precondition-unmet",
+        "unauthenticated",
+        "degraded-backend"
+      ],
       "examples": [
         {
-          "payload": { "topic": "home/light" },
-          "result": { "ok": true, "action": "publish", "published": true, "topic": "home/light", "broker": "localhost" }
+          "payload": {
+            "topic": "home/light"
+          },
+          "result": {
+            "ok": true,
+            "action": "publish",
+            "published": true,
+            "topic": "home/light",
+            "broker": "localhost"
+          }
         }
       ]
     },
@@ -22,21 +46,66 @@
       "effect": "command",
       "reversible": false,
       "inp": {
-        "device": "?str", "component": "?str", "value": "?str", "broker": "?str",
-        "port": "?int", "username": "?str", "password": "?str", "secret_allow": "?str"
+        "device": "?str",
+        "component": "?str",
+        "value": "?str",
+        "broker": "?str",
+        "port": "?int",
+        "username": "?str",
+        "password": "?str",
+        "secret_allow": "?str"
       },
       "out": {
-        "action": "const:publish", "published": "const:true", "topic": "str", "broker": "str",
-        "device": "str", "component": "str", "value": "str"
+        "action": "const:publish",
+        "published": "const:true",
+        "topic": "str",
+        "broker": "str",
+        "device": "str",
+        "component": "str",
+        "value": "str"
       },
-      "errors": ["unauthenticated", "degraded-backend", "precondition-unmet"],
+      "errors": [
+        "unauthenticated",
+        "degraded-backend",
+        "precondition-unmet"
+      ],
       "examples": [
         {
-          "payload": { "value": "off" },
+          "payload": {
+            "value": "off"
+          },
           "result": {
-            "ok": true, "action": "publish", "published": true,
-            "topic": "device/device-01/led/set", "broker": "localhost",
-            "device": "device-01", "component": "led", "value": "off"
+            "ok": true,
+            "action": "publish",
+            "published": true,
+            "topic": "device/device-01/led/set",
+            "broker": "localhost",
+            "device": "device-01",
+            "component": "led",
+            "value": "off"
+          }
+        }
+      ]
+    },
+    "doctor/query/report": {
+      "version": "v1",
+      "effect": "query",
+      "reversible": false,
+      "inp": {},
+      "out": {
+        "connector": "str",
+        "version": "str",
+        "status": "str"
+      },
+      "errors": [],
+      "examples": [
+        {
+          "payload": {},
+          "result": {
+            "ok": true,
+            "connector": "mqtt",
+            "version": "0.1.0",
+            "status": "ready"
           }
         }
       ]

@@ -37,7 +37,8 @@
   ],
   "routes": [
     "device://device-01/led/command/set",
-    "mqtt://broker/topic/command/publish"
+    "mqtt://broker/topic/command/publish",
+    "mqtt://host/doctor/query/report"
   ],
   "uriSchemes": [
     "device",

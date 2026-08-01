@@ -18,6 +18,7 @@ import urirun_connector_mqtt.core as core
 
 ROUTE_PUBLISH = "mqtt://broker/topic/command/publish"
 ROUTE_DEVICE = "device://device-01/led/command/set"
+ROUTE_DOCTOR = "mqtt://host/doctor/query/report"
 
 
 def _fake_publish_real(monkeypatch):
@@ -74,7 +75,7 @@ def test_publish_resolves_password_secret_reference(monkeypatch) -> None:
 
 def test_bindings_are_isolated_handlers() -> None:
     b = urirun_bindings()["bindings"]
-    assert set(b) == {ROUTE_PUBLISH, ROUTE_DEVICE}
+    assert set(b) == {ROUTE_PUBLISH, ROUTE_DEVICE, ROUTE_DOCTOR}
 
     pub = b[ROUTE_PUBLISH]
     # registry-portable in-process handler: runs out-of-process via urirun.exec
@@ -138,7 +139,7 @@ def test_device_set_runs_from_compiled_registry() -> None:
 def test_manifest_prose_plus_derived_routes() -> None:
     m = connector_manifest()
     assert m["id"] == "mqtt"
-    assert set(m["routes"]) == {ROUTE_PUBLISH, ROUTE_DEVICE}
+    assert set(m["routes"]) == {ROUTE_PUBLISH, ROUTE_DEVICE, ROUTE_DOCTOR}
     assert set(m["uriSchemes"]) == {"mqtt", "device"}
     assert m["summary"] and m["keywords"]  # prose preserved
     json.dumps(m)
