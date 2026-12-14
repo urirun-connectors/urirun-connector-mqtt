@@ -1,0 +1,50 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:806ab51b3a1fb13195cff2ab45468cf1ba28b2140bcb64f7e5fe9f157120dcb2",
+      "effects": [
+        "write"
+      ],
+      "id": "device://device-01/led/command/set",
+      "scheme": "device",
+      "source_id": "MQTT_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_mqtt/connector.manifest.json",
+      "uri": "device://device-01/led/command/set"
+    },
+    {
+      "content_sha256": "sha256:806ab51b3a1fb13195cff2ab45468cf1ba28b2140bcb64f7e5fe9f157120dcb2",
+      "effects": [
+        "write"
+      ],
+      "id": "mqtt://broker/topic/command/publish",
+      "scheme": "mqtt",
+      "source_id": "MQTT_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_mqtt/connector.manifest.json",
+      "uri": "mqtt://broker/topic/command/publish"
+    },
+    {
+      "content_sha256": "sha256:806ab51b3a1fb13195cff2ab45468cf1ba28b2140bcb64f7e5fe9f157120dcb2",
+      "effects": [
+        "read"
+      ],
+      "id": "mqtt://host/doctor/query/report",
+      "scheme": "mqtt",
+      "source_id": "MQTT_ROUTES",
+      "source_kind": "connector",
+      "source_path": "urirun_connector_mqtt/connector.manifest.json",
+      "uri": "mqtt://host/doctor/query/report"
+    }
+  ],
+  "entry_count": 3,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "MQTT_ROUTES_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "urirun_connector_mqtt/connector.registry.policy",
+  "spec_sha256": "sha256:972cf0be818fb15584a6f9726d9fae85cb21b1634ebaeea92bab3e1883b94e8a",
+  "target_schema": "wellmanifest.registry/connectors/v1",
+  "ttl": null
+}

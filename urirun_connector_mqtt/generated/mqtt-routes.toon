@@ -1,0 +1,5 @@
+# wellmanifest.registry/toon@1 projection=MQTT_ROUTES_V1 schema=wellmanifest.registry/connectors/v1
+entries[3]{id,uri,source_kind,effects}:
+  device://device-01/led/command/set,device://device-01/led/command/set,connector,write
+  mqtt://broker/topic/command/publish,mqtt://broker/topic/command/publish,connector,write
+  mqtt://host/doctor/query/report,mqtt://host/doctor/query/report,connector,read

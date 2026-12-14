@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:2bff14e10d5b17666da18c00a93aad1949b1cfe12b666b202d837478e6fde27a",
+  "entryCount": 3,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:d0f6c637ca3264a55a49d3919ba02a6cd248d75a3b6fd6a64a6e510e4f7106c9",
+      "format": "toon@1",
+      "path": "urirun_connector_mqtt/generated/mqtt-routes.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "MQTT_ROUTES_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:858955eb5c9df5953ae0aa7049ca8b8e6efcf1981a00c5365c4f900c45a33ad5",
+  "source": "urirun_connector_mqtt/connector.registry.policy",
+  "specSha256": "sha256:972cf0be818fb15584a6f9726d9fae85cb21b1634ebaeea92bab3e1883b94e8a",
+  "target": "urirun_connector_mqtt/generated/mqtt-routes.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.registry/connectors/v1"
+}
